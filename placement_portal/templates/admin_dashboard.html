@@ -1,0 +1,69 @@
+{% extends "base_portal.html" %}
+
+{% block content %}
+
+<h2>Admin Dashboard</h2>
+
+<hr>
+
+<div class="row">
+
+<div class="col-md-3">
+<div class="card bg-primary text-white mb-3">
+<div class="card-body">
+<h5>Students</h5>
+<h3>{{ total_students }}</h3>
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card bg-success text-white mb-3">
+<div class="card-body">
+<h5>Companies</h5>
+<h3>{{ total_companies }}</h3>
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card bg-warning text-white mb-3">
+<div class="card-body">
+<h5>Placement Drives</h5>
+<h3>{{ total_drives }}</h3>
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card bg-info text-white mb-3">
+<div class="card-body">
+<h5>Applications</h5>
+<h3>{{ total_applications }}</h3>
+</div>
+</div>
+</div>
+
+</div>
+
+<hr>
+
+<h4>Admin Controls</h4>
+
+<a class="btn btn-primary" href="{{ url_for('admin_companies') }}">
+Manage Companies
+</a>
+
+<a class="btn btn-primary" href="{{ url_for('admin_students') }}">
+Manage Students
+</a>
+
+<a class="btn btn-primary" href="{{ url_for('admin_drives') }}">
+Manage Drives
+</a>
+
+<a class="btn btn-primary" href="{{ url_for('admin_applications') }}">
+View Applications
+</a>
+
+{% endblock %}

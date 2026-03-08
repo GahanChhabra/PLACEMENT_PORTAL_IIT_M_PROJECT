@@ -1,0 +1,39 @@
+{% extends "base_portal.html" %}
+
+{% block content %}
+
+<h2>Student Dashboard</h2>
+
+<hr>
+
+<h4>Student Information</h4>
+
+<p>
+    <strong>Name:</strong> {{ student.name }}
+</p>
+
+<p>
+    <strong>Student ID:</strong> {{ student.student_id }}
+</p>
+
+<p>
+    <strong>Contact:</strong> {{ student.contact }}
+</p>
+
+<hr>
+
+{% if student.resume_path %}
+
+<div class="alert alert-success">
+    Resume Uploaded
+</div>
+
+{% else %}
+
+<a class="btn btn-primary" href="{{ url_for('student_edit_profile') }}">
+    Upload Resume
+</a>
+
+{% endif %}
+
+{% endblock %}

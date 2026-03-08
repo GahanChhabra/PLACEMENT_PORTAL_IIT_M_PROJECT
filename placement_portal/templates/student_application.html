@@ -1,0 +1,95 @@
+{% extends "base_portal.html" %}
+
+{% block content %}
+
+<h2>Placement Drives</h2>
+
+<table class="table table-bordered">
+
+    <thead>
+        <tr>
+            <th>Company</th>
+            <th>Job Title</th>
+            <th>Description</th>
+            <th>Eligibility</th>
+            <th>Deadline</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% for drive in drives %}
+
+        <tr>
+
+            <td>{{ drive.company.company_name }}</td>
+
+            <td>{{ drive.job_title }}</td>
+
+            <td>{{ drive.job_description }}</td>
+
+            <td>{{ drive.eligibility }}</td>
+
+            <td>{{ drive.deadline }}</td>
+
+            <td>
+
+                {% if drive.id in application_status %}
+
+                <span class="badge
+                    {% if application_status[drive.id] == " Selected" %}
+                    bg-success 
+                    {% elif application_status[drive.id]=="Rejected" %}
+                    bg-danger 
+                    {% elif application_status[drive.id]=="Shortlisted" %}
+                    bg-info 
+                    {% else %}
+                    bg-warning 
+                    {%endif %}
+                ">
+                {{ application_status[drive.id] }}
+                </span>
+
+        {% else %}
+
+            <span class=" badge bg-secondary">
+                    Not Applied
+                </span>
+
+                {% endif %}
+
+            </td>
+
+            <td>
+
+                {% if drive.id not in application_status %}
+
+                <form method="POST">
+
+                    <input type="hidden" name="drive_id" value="{{ drive.id }}">
+
+                    <button class="btn btn-primary btn-sm">
+                        Apply
+                    </button>
+
+                </form>
+
+                {% else %}
+
+                -
+
+                {% endif %}
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base_portal.html" %}
+
+{% block content %}
+
+<h2>Company Dashboard</h2>
+
+<hr>
+
+<h4>Company Information</h4>
+
+<p>
+<strong>Company Name:</strong> {{ company.company_name }}
+</p>
+
+<p>
+<strong>HR Contact:</strong> {{ company.hr_contact }}
+</p>
+
+<p>
+<strong>Website:</strong> {{ company.website }}
+</p>
+
+<hr>
+
+<h4>Placement Drives Summary</h4>
+
+<p>
+<strong>Total Drives Created:</strong> {{ drives|length }}
+</p>
+
+<hr>
+
+<div class="mt-3">
+
+<a class="btn btn-primary me-2" href="{{ url_for('company_drives') }}">
+Create / Manage Placement Drives
+</a>
+
+<a class="btn btn-success" href="{{ url_for('company_applications') }}">
+View Student Applications
+</a>
+
+</div>
+
+{% endblock %}

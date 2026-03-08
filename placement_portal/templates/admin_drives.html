@@ -1,0 +1,87 @@
+{% extends "base_portal.html" %}
+
+{% block content %}
+
+<h2>Manage Placement Drives</h2>
+
+<hr>
+
+<table class="table table-bordered">
+
+    <thead>
+        <tr>
+            <th>Company</th>
+            <th>Job Title</th>
+            <th>Description</th>
+            <th>Eligibility</th>
+            <th>Deadline</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% for drive in drives %}
+
+        <tr>
+
+            <td>{{ drive.company.company_name }}</td>
+
+            <td>{{ drive.job_title }}</td>
+
+            <td>{{ drive.job_description }}</td>
+
+            <td>{{ drive.eligibility }}</td>
+
+            <td>{{ drive.deadline }}</td>
+
+            <td>
+
+                {% if drive.status == "Approved" %}
+
+                <span class="badge bg-success">Approved</span>
+
+                {% elif drive.status == "Rejected" %}
+
+                <span class="badge bg-danger">Rejected</span>
+
+                {% else %}
+
+                <span class="badge bg-warning">Pending</span>
+
+                {% endif %}
+
+            </td>
+
+            <td>
+
+                {% if drive.status == "Pending" %}
+
+                <a class="btn btn-success btn-sm" href="{{ url_for('approve_drive', drive_id=drive.id) }}">
+                    Approve
+                </a>
+
+                <a class="btn btn-danger btn-sm" href="{{ url_for('reject_drive', drive_id=drive.id) }}">
+                    Reject
+                </a>
+
+                {% else %}
+
+                <a class="btn btn-danger btn-sm" href="{{ url_for('delete_drive', drive_id=drive.id) }}">
+                    Delete
+                </a>
+
+                {% endif %}
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}

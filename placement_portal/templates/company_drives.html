@@ -1,0 +1,100 @@
+{% extends "base_portal.html" %}
+
+{% block content %}
+
+<h2>Create Placement Drive</h2>
+
+<hr>
+
+<div class="card p-4 mb-4">
+
+    <form action="{{ url_for('company_drives') }}" method="POST">
+
+        <div class="mb-3">
+            <label class="form-label" for="title">Job Title</label>
+            <input class="form-control" type="text" id="title" name="title" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label" for="description">Job Description</label>
+            <textarea class="form-control" id="description" name="description" rows="4"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label" for="eligibility">Eligibility Criteria</label>
+            <input class="form-control" type="text" id="eligibility" name="eligibility">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label" for="deadline">Application Deadline</label>
+            <input class="form-control" type="date" id="deadline" name="deadline">
+        </div>
+
+        <button class="btn btn-primary" type="submit">
+            Create Drive
+        </button>
+
+    </form>
+
+</div>
+
+
+<h3>My Placement Drives</h3>
+
+<hr>
+
+<table class="table table-striped">
+
+    <thead>
+        <tr>
+            <th>Job Title</th>
+            <th>Eligibility</th>
+            <th>Deadline</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% for drive in drives %}
+
+        <td>{{ drive.job_title }}</td>
+        <td>{{ drive.eligibility }}</td>
+        <td>{{ drive.deadline }}</td>
+
+        <td>
+            <span class="badge
+            {% if drive.status == 'Approved' %}
+            bg-success
+            {% elif drive.status == 'Rejected' %}
+            bg-danger
+            {% else %}
+            bg-warning
+            {% endif %}
+            ">
+                {{ drive.status }}
+            </span>
+        </td>
+
+        <td>
+
+            <a class="btn btn-danger btn-sm" href="{{ url_for('delete_company_drive', drive_id=drive.id) }}">
+                Delete
+            </a>
+
+        </td>
+
+        {% else %}
+
+        <tr>
+            <td colspan="5">No drives created yet.</td>
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}

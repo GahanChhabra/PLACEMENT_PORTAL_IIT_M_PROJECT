@@ -1,0 +1,63 @@
+{% extends "base_portal.html" %}
+
+{% block content %}
+
+<h2>Edit Student Profile</h2>
+
+<hr>
+
+<form action="{{ url_for('student_edit_profile') }}" method="POST" enctype="multipart/form-data">
+
+    <div class="mb-3">
+        <label for="username" class="form-label">Username</label>
+        <input type="text" id="username" class="form-control" value="{{ user.username }}" disabled>
+    </div>
+
+    <div class="mb-3">
+        <label for="name" class="form-label">Name</label>
+        <input type="text" id="name" name="name" class="form-control" value="{{ student.name }}">
+    </div>
+
+    <div class="mb-3">
+        <label for="student_id" class="form-label">Student ID</label>
+        <input type="text" id="student_id" class="form-control" value="{{ student.student_id }}" disabled>
+    </div>
+
+    <div class="mb-3">
+        <label for="contact" class="form-label">Contact</label>
+        <input type="text" id="contact" name="contact" class="form-control" value="{{ student.contact }}">
+    </div>
+
+    <hr>
+
+    <h5>Resume</h5>
+
+    {% if student.resume_path %}
+
+    <p>Current Resume Uploaded</p>
+
+    <a class="btn btn-secondary mb-3"
+       href="{{ url_for('static', filename='resumes/' + student.resume_path) }}"
+       target="_blank">
+        View Resume
+    </a>
+
+    <p>Upload New Resume</p>
+
+    {% else %}
+
+    <p>No Resume Uploaded</p>
+
+    {% endif %}
+
+    <div class="mb-3">
+        <input type="file" id="resume" name="resume" class="form-control" accept=".pdf,.doc,.docx">
+    </div>
+
+    <button class="btn btn-primary">
+        Update Profile
+    </button>
+
+</form>
+
+{% endblock %}
