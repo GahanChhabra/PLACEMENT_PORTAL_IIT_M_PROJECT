@@ -6,77 +6,76 @@
 
 <table class="table table-bordered">
 
-<tr>
-    <th>Student Name</th>
-    <th>Drive</th>
-    <th>Resume</th>
-    <th>Status</th>
-    <th>Update</th>
-</tr>
+    <tr>
+        <th>Student Name</th>
+        <th>Drive</th>
+        <th>Resume</th>
+        <th>Status</th>
+        <th>Update</th>
+    </tr>
 
-{% for app in applications %}
+    {% for app in applications %}
 
-<tr>
+    <tr>
 
-<td>{{ app.student.name }}</td>
+        <td>{{ app.student.name }}</td>
 
-<td>{{ app.drive.job_title }}</td>
+        <td>{{ app.drive.job_title }}</td>
 
-<td>
+        <td>
 
-{% if app.student.resume_path %}
+            {% if app.student.resume_path %}
 
-<a class="btn btn-secondary btn-sm"
-   href="{{ url_for('static', filename='resumes/' + app.student.resume_path) }}"
-   target="_blank">
+            <a class="btn btn-secondary btn-sm"
+                href="{{ url_for('static', filename='resumes/' + app.student.resume_path) }}" target="_blank">
 
-View / Download Resume
+                View / Download Resume
 
-</a>
+            </a>
 
-{% else %}
+            {% else %}
 
-No Resume
+            No Resume
 
-{% endif %}
+            {% endif %}
 
-</td>
+        </td>
 
-<td>{{ app.status }}</td>
+        <td>{{ app.status }}</td>
 
-<td>
+        <td>
 
-<form action="{{ url_for('update_application_status', app_id=app.id) }}" method="POST">
+            <form action="{{ url_for('update_application_status', app_id=app.id) }}" method="POST">
 
-<select name="status" class="form-select">
+                <select name="status" class="form-select">
 
-<option value="Shortlisted" {% if app.status=="Shortlisted" %}selected{% endif %}>
-Shortlisted
-</option>
+                    <option value="Shortlisted" {% if app.status=="Shortlisted" %}selected{% endif %}>
+                        Shortlisted
+                    </option>
 
-<option value="Selected" {% if app.status=="Selected" %}selected{% endif %}>
-Selected
-</option>
+                    <option value="Selected" {% if app.status=="Selected" %}selected{% endif %}>
+                        Selected
+                    </option>
 
-<option value="Rejected" {% if app.status=="Rejected" %}selected{% endif %}>
-Rejected
-</option>
+                    <option value="Rejected" {% if app.status=="Rejected" %}selected{% endif %}>
+                        Rejected
+                    </option>
 
-</select>
+                </select>
 
-<br>
+                <br>
 
-<button class="btn btn-primary btn-sm">
-Update
-</button>
+                <button class="btn btn-primary btn-sm">
+                    Update
+                </button>
 
-</form>
+            </form>
 
-</td>
+        </td>
 
-</tr>
+    </tr>
 
-{% endfor %}
+    {% endfor %}
 
 </table>
 

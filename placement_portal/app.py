@@ -175,6 +175,8 @@ def login():
         if user and user.password == password and user.is_active:
             if user.role == "company" and not user.is_approved:
                 return "Company not approved by admin yet"
+            
+            
             session['user_id'] = user.id
             # redirect based on role
             if user.role == "student":
@@ -440,15 +442,14 @@ def delete_company_drive(drive_id):
 
     if 'user_id' not in session:
         return redirect(url_for('login'))
-
     user = User.query.get(session['user_id'])
 
     if user.role != "company":
         return redirect(url_for('login'))
-
     company = Company.query.filter_by(user_id=user.id).first()
-
     drive = PlacementDrive.query.get(drive_id)
+
+
 
     # ensure company deletes only its own drive
     if drive and drive.company_id == company.id:
@@ -457,7 +458,6 @@ def delete_company_drive(drive_id):
 
         db.session.delete(drive)
         db.session.commit()
-
     return redirect(url_for('company_drives'))
 
 
@@ -491,7 +491,10 @@ def admin_dashboard():
 def admin_companies():
     if 'user_id' not in session:
         return redirect(url_for('login'))
-    user = User.query.get(session['user_id'])
+    user = User.query.get(session['user_id']
+                          )
+    
+
     if user.role != "admin":
         return redirect(url_for('login'))
     companies = Company.query.all()
@@ -789,3 +792,5 @@ with app.app_context():
 # __________________________________________________________________________________________________________
 if __name__ == "__main__":
     app.run(debug = True , port = 8000) 
+
+

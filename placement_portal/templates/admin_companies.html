@@ -8,75 +8,72 @@
 
 <table class="table table-bordered">
 
-<thead>
-<tr>
-<th>Company Name</th>
-<th>HR Contact</th>
-<th>Website</th>
-<th>Status</th>
-<th>Action</th>
-</tr>
-</thead>
+    <thead>
+        <tr>
+            <th>Company Name</th>
+            <th>HR Contact</th>
+            <th>Website</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
 
-<tbody>
+    <tbody>
 
-{% for company in companies %}
+        {% for company in companies %}
 
-<tr>
+        <tr>
 
-<td>{{ company.company_name }}</td>
+            <td>{{ company.company_name }}</td>
 
-<td>{{ company.hr_contact }}</td>
+            <td>{{ company.hr_contact }}</td>
 
-<td>{{ company.website }}</td>
+            <td>{{ company.website }}</td>
 
-<td>
+            <td>
 
-{% if company.user.is_approved %}
+                {% if company.user.is_approved %}
 
-<span class="badge bg-success">Approved</span>
+                <span class="badge bg-success">Approved</span>
 
-{% else %}
+                {% else %}
 
-<span class="badge bg-warning">Pending</span>
+                <span class="badge bg-warning">Pending</span>
 
-{% endif %}
+                {% endif %}
 
-</td>
+            </td>
 
-<td>
+            <td>
 
-{% if not company.user.is_approved %}
+                {% if not company.user.is_approved %}
 
-<a class="btn btn-success btn-sm"
-href="{{ url_for('approve_company', company_id=company.id) }}">
-Approve
-</a>
+                <a class="btn btn-success btn-sm" href="{{ url_for('approve_company', company_id=company.id) }}">
+                    Approve
+                </a>
 
-<a class="btn btn-danger btn-sm"
-href="{{ url_for('reject_company', company_id=company.id) }}">
-Reject
-</a>
+                <a class="btn btn-danger btn-sm" href="{{ url_for('reject_company', company_id=company.id) }}">
+                    Reject
+                </a>
 
-{% else %}
+                {% else %}
 
-<!-- <span class="badge bg-success">Approved</span>
+                <!-- <span class="badge bg-success">Approved</span>
 <br>
 <br> -->
-<a class="btn btn-danger btn-sm ms-2"
-href="{{ url_for('delete_company', company_id=company.id) }}">
-Delete
-</a>
+                <a class="btn btn-danger btn-sm ms-2" href="{{ url_for('delete_company', company_id=company.id) }}">
+                    Delete
+                </a>
 
-{% endif %}
+                {% endif %}
 
-</td>
+            </td>
 
-</tr>
+        </tr>
 
-{% endfor %}
+        {% endfor %}
 
-</tbody>
+    </tbody>
 
 </table>
 
